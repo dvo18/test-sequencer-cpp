@@ -1,0 +1,50 @@
+{
+  "sequence": "Telemetry Packet Verification",
+  "description": "Verifies a telemetry packet from an embedded system. Mirrors a NI TestStand .seq file: defines step names, types, and limits. The actual functions are registered separately in main.cpp (same separation as TestStand .seq + Code Module DLL).",
+  "steps": [
+    {
+      "name": "setup",
+      "type": "Action",
+      "description": "Initialize test resources and parse the incoming packet"
+    },
+    {
+      "name": "verify_checksum",
+      "type": "PassFail",
+      "description": "Packet integrity check — XOR checksum must match"
+    },
+    {
+      "name": "measure_voltage",
+      "type": "NumericLimit",
+      "low": 3.0,
+      "high": 3.6,
+      "units": "V",
+      "description": "Bus voltage must be within 3.0-3.6V operating range"
+    },
+    {
+      "name": "measure_temperature",
+      "type": "NumericLimit",
+      "low": -10.0,
+      "high": 60.0,
+      "units": "C",
+      "description": "System temperature must be within -10 to 60 Celsius"
+    },
+    {
+      "name": "measure_rssi",
+      "type": "NumericLimit",
+      "low": -90.0,
+      "high": 0.0,
+      "units": "dBm",
+      "description": "Signal strength must be above -90 dBm minimum threshold"
+    },
+    {
+      "name": "check_status_flags",
+      "type": "PassFail",
+      "description": "Status flags must indicate nominal operating mode (bit 0 set)"
+    },
+    {
+      "name": "cleanup",
+      "type": "Action",
+      "description": "Release test resources"
+    }
+  ]
+}
